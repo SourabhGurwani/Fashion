@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — Fashion Store</title>
+  <meta name="description" content="Review your shopping cart and proceed to checkout." />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5T3P3HH7Y2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5T3P3HH7Y2');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Shopping Cart</h1>
+      <p id="cart-header-count">Your selected items</p>
+    </div>
+
+    <div class="cart-section" id="cart-wrapper">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-root').innerHTML = getNavHTML('cart.html');
+    document.getElementById('footer-root').innerHTML = getFooterHTML();
+
+    function renderCart() {
+      const items = Cart.get();
+      const wrapper = document.getElementById('cart-wrapper');
+      const count = Cart.count();
+      const total = Cart.total();
+      const shipping = total >= 75 ? 0 : 9.99;
+      const tax = total * 0.08;
+      const grandTotal = total + shipping + tax;
+
+      document.getElementById('cart-header-count').textContent =
+        count > 0 ? `${count} item${count > 1 ? 's' : ''} in your cart` : 'Your cart is empty';
+
+      if (items.length === 0) {
+        wrapper.innerHTML = `
+          <div class="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <h2 style="font-family:var(--font-display);font-size:1.8rem;text-transform:uppercase;margin-bottom:12px;">Your cart is empty</h2>
+            <p style="color:var(--mid-gray);margin-bottom:32px;">Looks like you haven't added anything yet.</p>
+            <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+          </div>`;
+        return;
+      }
+
+      wrapper.innerHTML = `
+        <!-- Cart Items Column -->
+        <div id="cart-items-col">
+          <div class="cart-items-header">
+            <span>Product</span><span>Price</span><span>Quantity</span><span>Total</span>
+          </div>
+          ${items.map(item => `
+            <div class="cart-item" id="ci-${item.key}">
+              <div class="cart-item-info">
+                <a href="product.html?id=${item.productId}">
+                  <img class="cart-item-img" src="${item.image}" alt="${item.name}" loading="lazy" />
+                </a>
+                <div>
+                  <p class="cart-item-name">${item.name}</p>
+                  <p class="cart-item-detail">Size: ${item.size}</p>
+                  <p class="cart-item-detail">${item.category}</p>
+                </div>
+              </div>
+              <div class="cart-item-price">${formatPrice(item.price)}</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateCartQty('${item.key}', ${item.quantity - 1})" aria-label="Decrease quantity">−</button>
+                <span class="qty-val">${item.quantity}</span>
+                <button class="qty-btn" onclick="updateCartQty('${item.key}', ${item.quantity + 1})" aria-label="Increase quantity">+</button>
+              </div>
+              <div class="cart-item-total">
+                <span class="price">${formatPrice(item.price * item.quantity)}</span>
+                <button class="remove-btn" onclick="removeCartItem('${item.key}')" aria-label="Remove ${item.name} from cart">Remove</button>
+              </div>
+            </div>
+          `).join('')}
+          <div style="display:flex;justify-content:space-between;padding:24px 0;border-top:2px solid var(--black);">
+            <a href="shop.html" class="btn btn-outline" style="padding:12px 24px;">← Continue Shopping</a>
+            <button onclick="clearCart()" class="btn" style="font-size:0.75rem;color:var(--mid-gray);letter-spacing:0.1em;text-transform:uppercase;">Clear Cart</button>
+          </div>
+        </div>
+
+        <!-- Summary Column -->
+        <div class="cart-summary">
+          <h2 class="cart-summary-title">Order Summary</h2>
+
+          <div class="promo-input">
+            <input type="text" id="promo-code" placeholder="Promo code" aria-label="Promo code" />
+            <button onclick="applyPromo()" aria-label="Apply promo code">Apply</button>
+          </div>
+
+          <div class="summary-line"><span>Subtotal (${count} items)</span><span>${formatPrice(total)}</span></div>
+          <div class="summary-line"><span>Shipping</span><span>${shipping === 0 ? '<span style="color:var(--success)">Free</span>' : formatPrice(shipping)}</span></div>
+          ${shipping > 0 ? `<div style="font-size:0.75rem;color:var(--gold);margin-top:-8px;margin-bottom:12px;letter-spacing:0.04em;">Add ${formatPrice(75 - total)} more for free shipping!</div>` : ''}
+          <div class="summary-line"><span>Tax (8%)</span><span>${formatPrice(tax)}</span></div>
+          <div class="summary-line total"><span>Total</span><span>${formatPrice(grandTotal)}</span></div>
+
+          <a href="checkout.html" class="btn btn-primary btn-full" id="checkout-btn"
+             onclick="proceedToCheckout(event)" aria-label="Proceed to checkout" style="margin-top:8px;">
+            Proceed to Checkout →
+          </a>
+          <div style="margin-top:16px; text-align:center;">
+            <p style="font-size:0.72rem;color:var(--mid-gray);letter-spacing:0.06em">🔒 Secure SSL Checkout</p>
+            <div style="display:flex;justify-content:center;gap:12px;margin-top:8px;font-size:1.4rem;">💳 🏦 📱</div>
+          </div>
+        </div>`;
+    }
+
+    function updateCartQty(key, qty) {
+      Cart.updateQty(key, qty);
+      renderCart();
+      if (qty === 0) showToast('Item removed from cart', '✕');
+    }
+
+    function removeCartItem(key) {
+      Cart.remove(key);
+      renderCart();
+      showToast('Item removed from cart', '✕');
+    }
+
+    function clearCart() {
+      if (confirm('Remove all items from your cart?')) {
+        Cart.clear();
+        renderCart();
+        showToast('Cart cleared', '🗑');
+      }
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-code').value.trim().toUpperCase();
+      if (code === 'FASHION10') {
+        showToast('Promo applied: 10% discount at checkout!', '🎁', 4000);
+        trackEvent('promo_applied', { promo_code: code });
+      } else {
+        showToast('Invalid promo code. Try FASHION10', '⚠', 3000);
+      }
+    }
+
+    function proceedToCheckout(e) {
+      const items = Cart.get();
+      if (items.length === 0) { e.preventDefault(); return; }
+      AnalyticsHelper.trackBeginCheckout(items, Cart.total());
+      AnalyticsHelper.trackJourneyStep('cart');
+    }
+
+    AnalyticsHelper.trackJourneyStep('cart');
+    renderCart();
+  </script>
+</body>
+</html>

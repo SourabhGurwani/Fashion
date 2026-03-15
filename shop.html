@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Fashion Store</title>
+  <meta name="description" content="Browse our full collection of clothing and accessories. New arrivals, bestsellers, and sale items." />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5T3P3HH7Y2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5T3P3HH7Y2');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main class="page-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Shop</h1>
+      <p id="product-count-header">Explore our curated collection</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Filter products">
+        <button class="filter-tab active" data-filter="all" onclick="filterProducts('all')" role="tab" aria-selected="true">All</button>
+        <button class="filter-tab" data-filter="New Arrivals" onclick="filterProducts('New Arrivals')" role="tab">New Arrivals</button>
+        <button class="filter-tab" data-filter="Sale" onclick="filterProducts('Sale')" role="tab">Sale</button>
+        <button class="filter-tab" data-filter="Jackets" onclick="filterProducts('Jackets')" role="tab">Jackets &amp; Coats</button>
+        <button class="filter-tab" data-filter="Dresses" onclick="filterProducts('Dresses')" role="tab">Dresses</button>
+        <button class="filter-tab" data-filter="Accessories" onclick="filterProducts('Accessories')" role="tab">Accessories</button>
+      </div>
+      <div class="filter-sort">
+        Sort:
+        <select id="sort-select" onchange="sortProducts(this.value)" aria-label="Sort products">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="shop-section" aria-label="Product catalog">
+      <div class="product-grid" id="product-grid"></div>
+      <p id="empty-msg" style="display:none; text-align:center; color:var(--mid-gray); padding:40px; letter-spacing:0.1em;">No products found in this category.</p>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-root').innerHTML = getNavHTML();
+    document.getElementById('footer-root').innerHTML = getFooterHTML();
+
+    let currentFilter = 'all';
+    let currentSort = 'default';
+    let visibleProducts = [...PRODUCTS];
+
+    function getFilteredSorted(filter, sort) {
+      let list = [...PRODUCTS];
+      if (filter !== 'all') {
+        list = list.filter(p => p.tags && p.tags.includes(filter));
+      }
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-msg');
+      const list = getFilteredSorted(currentFilter, currentSort);
+      document.getElementById('product-count-header').textContent = `${list.length} Product${list.length !== 1 ? 's' : ''}`;
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      grid.innerHTML = list.map(p => `
+        <div class="product-card" onclick="viewProduct(${p.id})" id="prod-${p.id}" role="button" tabindex="0"
+             onkeypress="if(event.key==='Enter') viewProduct(${p.id})" aria-label="View ${p.name} — $${p.price.toFixed(2)}">
+          <div class="product-card-image">
+            ${p.badge ? `<span class="product-badge${p.badge === 'Sale' ? ' sale' : ''}">${p.badge}</span>` : ''}
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <div class="product-quick-add">View Details</div>
+          </div>
+          <div class="product-info">
+            <p class="product-category">${p.category}</p>
+            <p class="product-name">${p.name}</p>
+            <p class="product-price">
+              ${p.originalPrice ? `<span class="original-price">$${p.originalPrice.toFixed(2)}</span>` : ''}
+              $${p.price.toFixed(2)}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.filter === filter);
+        t.setAttribute('aria-selected', t.dataset.filter === filter);
+      });
+      renderProducts();
+      trackEvent('filter_products', { filter_value: filter });
+    }
+
+    function sortProducts(sort) {
+      currentSort = sort;
+      renderProducts();
+    }
+
+    function viewProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (p) AnalyticsHelper.trackProductView(p);
+      window.location.href = `product.html?id=${id}`;
+    }
+
+    // Handle URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const filterParam = urlParams.get('filter');
+    if (filterParam) filterProducts(filterParam);
+
+    AnalyticsHelper.trackJourneyStep('shop');
+    renderProducts();
+  </script>
+</body>
+</html>

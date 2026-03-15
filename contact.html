@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Fashion Store</title>
+  <meta name="description" content="Get in touch with the Fashion Store team. We're here to help with orders, returns, and styling advice." />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5T3P3HH7Y2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5T3P3HH7Y2');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main class="page-content">
+
+    <div class="page-header">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you — our team typically replies within 24 hours.</p>
+    </div>
+
+    <section class="contact-section">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Whether you have a question about your order, need styling advice, or just want to say hello — we're always happy to help.</p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <h4>Visit Us</h4>
+            <p>123 Fashion Avenue, Suite 400<br>New York, NY 10001</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div class="contact-detail-text">
+            <h4>Email Us</h4>
+            <p>hello@fashionstore.demo<br>support@fashionstore.demo</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <h4>Call Us</h4>
+            <p>+1 (800) 555-0199<br>Mon–Fri, 9am–6pm EST</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">⏰</div>
+          <div class="contact-detail-text">
+            <h4>Business Hours</h4>
+            <p>Monday – Friday: 9am – 6pm<br>Saturday: 10am – 4pm<br>Sunday: Closed</p>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div style="margin-top: 32px; background: var(--off-white); height: 180px; border-radius: var(--radius); display:flex; align-items:center; justify-content:center; border: 1px solid var(--light-gray);">
+          <div style="text-align:center; color: var(--mid-gray);">
+            <div style="font-size:2rem; margin-bottom:8px;">🗺</div>
+            <p style="font-size:0.82rem; letter-spacing:0.08em;">123 Fashion Avenue, NY 10001</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:28px;">Send us a Message</h2>
+
+        <form id="contact-form" onsubmit="submitContact(event)" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="c-first-name">First Name *</label>
+              <input type="text" id="c-first-name" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="c-last-name">Last Name *</label>
+              <input type="text" id="c-last-name" placeholder="Doe" required />
+            </div>
+            <div class="form-group full">
+              <label for="c-email">Email Address *</label>
+              <input type="email" id="c-email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group full">
+              <label for="c-subject">Subject *</label>
+              <select id="c-subject" required>
+                <option value="">Select a topic...</option>
+                <option value="order">Order Enquiry</option>
+                <option value="return">Returns & Exchanges</option>
+                <option value="sizing">Size & Fit Advice</option>
+                <option value="product">Product Question</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="c-order-number">Order Number (optional)</label>
+              <input type="text" id="c-order-number" placeholder="FS-XXXXXX-XXXX" />
+            </div>
+            <div class="form-group full">
+              <label for="c-message">Message *</label>
+              <textarea id="c-message" rows="6" placeholder="How can we help you today?" required
+                style="resize:vertical; min-height:120px;"></textarea>
+            </div>
+          </div>
+
+          <div id="contact-error" style="display:none; color:var(--error); font-size:0.82rem; margin-bottom:12px; letter-spacing:0.04em;"></div>
+          <div id="contact-success" style="display:none; background:#f0fdf4; border:1px solid #86efac; padding:16px 20px; border-radius:var(--radius); font-size:0.88rem; color:#166534; margin-bottom:12px; letter-spacing:0.04em;"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn" aria-label="Send message">
+            Send Message →
+          </button>
+          <p style="font-size:0.75rem; color:var(--mid-gray); margin-top:14px; text-align:center; letter-spacing:0.05em;">
+            We respect your privacy and will never share your information.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ Strip -->
+    <section style="background: var(--off-white); padding: 60px 40px;">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="section-header">
+          <h2 class="section-title" style="font-size:1.8rem;">Frequently Asked</h2>
+          <div class="divider"></div>
+        </div>
+        <div id="faq-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-root').innerHTML = getNavHTML();
+    document.getElementById('footer-root').innerHTML = getFooterHTML();
+
+    // FAQ accordion
+    const faqs = [
+      { q: 'How long does shipping take?', a: 'Standard shipping takes 5–7 business days. Express (2–3 days) and overnight options are also available at checkout.' },
+      { q: 'What is your return policy?', a: 'We offer free 30-day returns on all unworn items with original tags attached. Simply initiate a return from your order confirmation email.' },
+      { q: 'How do I find my size?', a: 'Visit our Size Guide (linked on every product page) for detailed measurements. When in doubt, size up for a relaxed fit or contact us for personal advice.' },
+      { q: 'Can I change or cancel my order?', a: 'Orders can be amended within 1 hour of placement. After that, please contact us and we will do our best to assist before shipment.' },
+      { q: 'Do you ship internationally?', a: 'Yes! We ship to over 40 countries. International shipping costs and times vary by destination and are shown at checkout.' }
+    ];
+
+    const faqList = document.getElementById('faq-list');
+    faqList.innerHTML = faqs.map((f, i) => `
+      <div style="border-bottom: 1px solid var(--light-gray);">
+        <button onclick="toggleFaq(${i})" id="faq-q-${i}"
+          style="width:100%;text-align:left;padding:20px 0;font-size:0.92rem;font-weight:500;letter-spacing:0.04em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border:none;background:none;"
+          aria-expanded="false" aria-controls="faq-a-${i}">
+          ${f.q}
+          <span id="faq-icon-${i}" style="font-size:1.2rem;transition:transform 0.3s ease;">+</span>
+        </button>
+        <div id="faq-a-${i}" style="display:none;padding-bottom:20px;font-size:0.88rem;color:var(--dark-gray);line-height:1.7;">${f.a}</div>
+      </div>`).join('');
+
+    function toggleFaq(i) {
+      const ans = document.getElementById(`faq-a-${i}`);
+      const icon = document.getElementById(`faq-icon-${i}`);
+      const btn = document.getElementById(`faq-q-${i}`);
+      const isOpen = ans.style.display === 'block';
+      ans.style.display = isOpen ? 'none' : 'block';
+      icon.textContent = isOpen ? '+' : '−';
+      icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+      btn.setAttribute('aria-expanded', !isOpen);
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const err = document.getElementById('contact-error');
+      const succ = document.getElementById('contact-success');
+      const btn = document.getElementById('contact-submit-btn');
+      err.style.display = 'none';
+
+      const reqFields = ['c-first-name','c-last-name','c-email','c-subject','c-message'];
+      for (const id of reqFields) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          err.textContent = `Please fill in all required fields.`;
+          err.style.display = 'block';
+          el.focus();
+          return;
+        }
+      }
+
+      btn.textContent = '⏳ Sending…';
+      btn.disabled = true;
+
+      trackEvent('contact_form_submit', {
+        subject: document.getElementById('c-subject').value
+      });
+
+      setTimeout(() => {
+        succ.textContent = `✓ Message received! We'll reply to ${document.getElementById('c-email').value} within 24 hours.`;
+        succ.style.display = 'block';
+        document.getElementById('contact-form').reset();
+        btn.textContent = 'Send Message →';
+        btn.disabled = false;
+        showToast('Message sent successfully!', '✉');
+      }, 1000);
+    }
+
+    AnalyticsHelper.trackJourneyStep('contact');
+  </script>
+</body>
+</html>

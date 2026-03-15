@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Fashion Store</title>
+  <meta name="description" content="Complete your purchase securely. Enter your shipping and payment details." />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5T3P3HH7Y2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5T3P3HH7Y2');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main class="page-content">
+
+    <!-- Journey Progress -->
+    <div style="background: var(--off-white); padding: 16px 40px; border-bottom: 1px solid var(--light-gray);">
+      <div class="journey-steps">
+        <span class="j-step done">Cart</span>
+        <span class="j-arrow">›</span>
+        <span class="j-step current">Checkout</span>
+        <span class="j-arrow">›</span>
+        <span class="j-step">Confirmation</span>
+      </div>
+    </div>
+
+    <div class="checkout-section">
+      <!-- Form Column -->
+      <div id="checkout-form-col">
+
+        <!-- Contact Info -->
+        <div class="checkout-section-block">
+          <h2 class="checkout-form-title">1 — Contact Information</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="first-name">First Name *</label>
+              <input type="text" id="first-name" name="firstName" placeholder="Jane" required autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name *</label>
+              <input type="text" id="last-name" name="lastName" placeholder="Doe" required autocomplete="family-name" />
+            </div>
+            <div class="form-group full">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group full">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="checkout-section-block">
+          <h2 class="checkout-form-title">2 — Shipping Address</h2>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" name="address" placeholder="123 Main Street, Apt 4B" required autocomplete="street-address" />
+            </div>
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" name="city" placeholder="New York" required autocomplete="address-level2" />
+            </div>
+            <div class="form-group">
+              <label for="state">State / Province *</label>
+              <input type="text" id="state" name="state" placeholder="NY" required autocomplete="address-level1" />
+            </div>
+            <div class="form-group">
+              <label for="zip">ZIP / Postal Code *</label>
+              <input type="text" id="zip" name="zip" placeholder="10001" required autocomplete="postal-code" />
+            </div>
+            <div class="form-group">
+              <label for="country">Country *</label>
+              <select id="country" name="country" required autocomplete="country">
+                <option value="">Select country...</option>
+                <option value="US" selected>United States</option>
+                <option value="CA">Canada</option>
+                <option value="GB">United Kingdom</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+                <option value="IN">India</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="shipping-method">Shipping Method *</label>
+              <select id="shipping-method" name="shippingMethod" onchange="updateShipping(this.value)">
+                <option value="standard">Standard Shipping (5–7 days) — $9.99</option>
+                <option value="express">Express Shipping (2–3 days) — $19.99</option>
+                <option value="overnight">Overnight (Next day) — $34.99</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-section-block">
+          <h2 class="checkout-form-title">3 — Payment Method</h2>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" checked />
+              <span>💳</span>
+              <label>Credit / Debit Card</label>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="paypal" />
+              <span>🏦</span>
+              <label>PayPal</label>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="apple" />
+              <span>📱</span>
+              <label>Apple Pay / Google Pay</label>
+            </label>
+          </div>
+          <div id="card-fields" style="margin-top:20px;">
+            <div class="form-group">
+              <label for="card-number">Card Number *</label>
+              <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19"
+                oninput="formatCardNumber(this)" autocomplete="cc-number" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="card-expiry">Expiry Date *</label>
+                <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7"
+                  oninput="formatExpiry(this)" autocomplete="cc-exp" />
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV *</label>
+                <input type="text" id="card-cvv" placeholder="123" maxlength="4" autocomplete="cc-csc" />
+              </div>
+              <div class="form-group full">
+                <label for="cardholder">Cardholder Name *</label>
+                <input type="text" id="cardholder" placeholder="Jane Doe" autocomplete="cc-name" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Place Order -->
+        <div id="form-error" style="display:none; background:#fef3f2; border:1px solid #fecdca; padding:14px 18px; border-radius:2px; font-size:0.85rem; color:var(--error); margin-bottom:16px; letter-spacing:0.04em;"></div>
+        <button class="btn btn-primary btn-full" id="place-order-btn" onclick="placeOrder()" aria-label="Place order" style="padding:20px; font-size:0.9rem;">
+          Place Order →
+        </button>
+        <p style="text-align:center; font-size:0.75rem; color:var(--mid-gray); margin-top:16px; letter-spacing:0.06em;">
+          🔒 Your information is protected by 256-bit SSL encryption.
+        </p>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="order-review-sidebar" id="order-sidebar">
+        <h2 class="cart-summary-title">Your Order</h2>
+        <div id="order-items"></div>
+        <div style="margin-top:20px;">
+          <div class="summary-line"><span>Subtotal</span><span id="s-subtotal">—</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="s-shipping">—</span></div>
+          <div class="summary-line"><span>Tax (8%)</span><span id="s-tax">—</span></div>
+          <div class="summary-line total"><span>Grand Total</span><span id="s-total">—</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-root').innerHTML = getNavHTML();
+    document.getElementById('footer-root').innerHTML = getFooterHTML();
+
+    let shippingCost = 9.99;
+
+    function updateShipping(method) {
+      const costs = { standard: 9.99, express: 19.99, overnight: 34.99 };
+      shippingCost = costs[method] || 9.99;
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const items = Cart.get();
+      const subtotal = Cart.total();
+      const tax = subtotal * 0.08;
+      const grand = subtotal + shippingCost + tax;
+
+      document.getElementById('order-items').innerHTML = items.map(i => `
+        <div class="order-item-mini">
+          <img src="${i.image}" alt="${i.name}" />
+          <span class="qty-badge">${i.quantity}</span>
+          <div class="order-item-mini-info">
+            <p class="order-item-mini-name">${i.name}</p>
+            <p class="order-item-mini-detail">Size: ${i.size}</p>
+          </div>
+          <span class="order-item-mini-price">${formatPrice(i.price * i.quantity)}</span>
+        </div>`).join('') || '<p style="color:var(--mid-gray);font-size:0.85rem;padding:20px 0;">Your cart is empty</p>';
+
+      document.getElementById('s-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('s-shipping').textContent = formatPrice(shippingCost);
+      document.getElementById('s-tax').textContent = formatPrice(tax);
+      document.getElementById('s-total').textContent = formatPrice(grand);
+    }
+
+    function formatCardNumber(input) {
+      let v = input.value.replace(/\D/g,'').substring(0, 16);
+      input.value = v.replace(/(.{4})/g,'$1 ').trim();
+    }
+
+    function formatExpiry(input) {
+      let v = input.value.replace(/\D/g,'').substring(0, 4);
+      if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+      input.value = v;
+    }
+
+    function validateForm() {
+      const required = ['first-name','last-name','email','address','city','state','zip'];
+      for (const id of required) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.focus();
+          return `Please fill in: ${el.previousElementSibling.textContent.replace(' *','')}`;
+        }
+      }
+      const email = document.getElementById('email').value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please enter a valid email address.';
+      return null;
+    }
+
+    function placeOrder() {
+      const errorDiv = document.getElementById('form-error');
+      const err = validateForm();
+      if (err) {
+        errorDiv.textContent = err;
+        errorDiv.style.display = 'block';
+        errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      errorDiv.style.display = 'none';
+
+      const btn = document.getElementById('place-order-btn');
+      btn.textContent = '⏳ Processing Order…';
+      btn.disabled = true;
+
+      const items = Cart.get();
+      const subtotal = Cart.total();
+      const tax = subtotal * 0.08;
+      const grand = subtotal + shippingCost + tax;
+      const orderId = generateOrderId();
+
+      // Save order to sessionStorage for confirmation page
+      const orderData = {
+        orderId, items,
+        subtotal: subtotal.toFixed(2),
+        shipping: shippingCost.toFixed(2),
+        tax: tax.toFixed(2),
+        total: grand.toFixed(2),
+        customer: {
+          name: `${document.getElementById('first-name').value} ${document.getElementById('last-name').value}`,
+          email: document.getElementById('email').value,
+          address: `${document.getElementById('address').value}, ${document.getElementById('city').value}, ${document.getElementById('state').value} ${document.getElementById('zip').value}`
+        }
+      };
+      sessionStorage.setItem('fashionstore_order', JSON.stringify(orderData));
+
+      // Fire GA4 purchase event
+      AnalyticsHelper.trackPurchase(orderId, items, grand, shippingCost);
+      AnalyticsHelper.trackJourneyStep('checkout');
+
+      // Clear cart and redirect
+      setTimeout(() => {
+        Cart.clear();
+        window.location.href = 'confirmation.html';
+      }, 1200);
+    }
+
+    AnalyticsHelper.trackJourneyStep('checkout');
+    renderSidebar();
+  </script>
+</body>
+</html>

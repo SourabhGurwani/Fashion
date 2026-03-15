@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Store — Modern Essentials</title>
+  <meta name="description" content="Discover timeless fashion essentials. Shop curated collections of clothing and accessories designed for the modern wardrobe." />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5T3P3HH7Y2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5T3P3HH7Y2');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Loader + Nav injected by JS -->
+  <div id="nav-root"></div>
+
+  <main class="page-content">
+
+    <!-- Marquee Bar -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero banner">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-tag">Spring/Summer 2026</p>
+        <h1 class="hero-title">Less is<br>More.</h1>
+        <p class="hero-subtitle">Timeless clothing crafted for the modern wardrobe. Quality materials, clean design, enduring style.</p>
+        <div class="hero-cta">
+          <a href="shop.html" class="btn btn-primary" id="hero-shop-btn">Shop Now</a>
+          <a href="shop.html#new-arrivals" class="btn btn-outline" id="hero-arrivals-btn">New Arrivals</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/product_coat.png" alt="Fashion editorial — camel overcoat" loading="eager" />
+      </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories" aria-label="Shop by category">
+      <div class="category-card" onclick="window.location='shop.html?filter=new'" tabindex="0" role="button" aria-label="Shop new arrivals">
+        <img src="images/product_dress.png" alt="Women's collection" loading="lazy" />
+        <div class="category-label">Women</div>
+      </div>
+      <div class="category-card" onclick="window.location='shop.html?filter=men'" tabindex="0" role="button" aria-label="Shop men">
+        <img src="images/product_blazer.png" alt="Men's collection" loading="lazy" />
+        <div class="category-label">Men</div>
+      </div>
+      <div class="category-card" onclick="window.location='shop.html?filter=accessories'" tabindex="0" role="button" aria-label="Shop accessories">
+        <img src="images/product_bag.png" alt="Accessories" loading="lazy" />
+        <div class="category-label">Accessories</div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Strip -->
+    <section class="shop-section" id="new-arrivals" aria-label="New arrivals">
+      <div class="section-header">
+        <p class="hero-tag">Just Landed</p>
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">The latest additions to our collection</p>
+      </div>
+      <div class="product-grid" id="featured-products"></div>
+      <div style="text-align:center; margin-top: 48px;">
+        <a href="shop.html" class="btn btn-outline" id="view-all-btn">View All Products</a>
+      </div>
+    </section>
+
+    <!-- Value Props -->
+    <section style="background: var(--off-white); padding: 60px 40px;">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; text-align: center;">
+        <div>
+          <div style="font-size: 2rem; margin-bottom: 12px;">🚚</div>
+          <h3 style="font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Free Shipping</h3>
+          <p style="font-size: 0.82rem; color: var(--mid-gray);">On all orders over $75</p>
+        </div>
+        <div>
+          <div style="font-size: 2rem; margin-bottom: 12px;">🔄</div>
+          <h3 style="font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Easy Returns</h3>
+          <p style="font-size: 0.82rem; color: var(--mid-gray);">30-day hassle-free returns</p>
+        </div>
+        <div>
+          <div style="font-size: 2rem; margin-bottom: 12px;">🌿</div>
+          <h3 style="font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Sustainable</h3>
+          <p style="font-size: 0.82rem; color: var(--mid-gray);">Ethically sourced materials</p>
+        </div>
+        <div>
+          <div style="font-size: 2rem; margin-bottom: 12px;">🔒</div>
+          <h3 style="font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Secure Checkout</h3>
+          <p style="font-size: 0.82rem; color: var(--mid-gray);">256-bit SSL encryption</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section style="padding: 80px 40px; text-align: center; max-width: 560px; margin: 0 auto;">
+      <h2 class="section-title" style="font-size: 1.8rem;">Stay in the loop</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Subscribe for early access to new collections, exclusive offers, and style inspiration.</p>
+      <form id="newsletter-form" onsubmit="submitNewsletter(event)" style="display: flex; gap: 0; max-width: 420px; margin: 0 auto;">
+        <input type="email" id="nl-email" placeholder="Your email address" required style="border-radius: 2px 0 0 2px; border-right: none;" />
+        <button type="submit" class="btn btn-primary" style="border-radius: 0 2px 2px 0; white-space: nowrap;">Subscribe</button>
+      </form>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Inject nav and footer
+    document.getElementById('nav-root').innerHTML = getNavHTML();
+    document.getElementById('footer-root').innerHTML = getFooterHTML();
+
+    // Marquee
+    const msgs = ['Free Shipping on Orders Over $75', 'New Arrivals — Spring 2026', 'Easy 30-Day Returns', 'Sustainably Made', 'Exclusive Members Offer: 15% Off First Order'];
+    const track = document.getElementById('marquee-track');
+    if (track) {
+      let html = '';
+      for (let i = 0; i < 2; i++) {
+        msgs.forEach(m => { html += `<span class="marquee-item">${m}<span class="marquee-dot">●</span></span>`; });
+      }
+      track.innerHTML = html;
+    }
+
+    // Render featured products (new arrivals = badge "New")
+    function renderFeatured() {
+      const container = document.getElementById('featured-products');
+      if (!container) return;
+      const featured = PRODUCTS.filter(p => p.badge === 'New' || p.badge === 'Bestseller').slice(0, 4);
+      container.innerHTML = featured.map(p => `
+        <div class="product-card" onclick="viewProduct(${p.id})" id="prod-card-${p.id}" role="button" tabindex="0" aria-label="${p.name}">
+          <div class="product-card-image">
+            ${p.badge ? `<span class="product-badge${p.badge === 'Sale' ? ' sale' : ''}">${p.badge}</span>` : ''}
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <div class="product-quick-add">Quick View</div>
+          </div>
+          <div class="product-info">
+            <p class="product-category">${p.category}</p>
+            <p class="product-name">${p.name}</p>
+            <p class="product-price">
+              ${p.originalPrice ? `<span class="original-price">$${p.originalPrice.toFixed(2)}</span>` : ''}
+              $${p.price.toFixed(2)}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (p) AnalyticsHelper.trackProductView(p);
+      window.location.href = `product.html?id=${id}`;
+    }
+
+    function submitNewsletter(e) {
+      e.preventDefault();
+      trackEvent('newsletter_signup', { email: document.getElementById('nl-email').value });
+      showToast('You\'re subscribed! Welcome to the family. 🎉', '✉');
+      e.target.reset();
+    }
+
+    // Track home journey step
+    AnalyticsHelper.trackJourneyStep('home');
+    renderFeatured();
+  </script>
+</body>
+</html>
