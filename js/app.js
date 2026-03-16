@@ -35,7 +35,7 @@ const PRODUCTS = [
     id: 3,
     name: 'Slip Dress',
     category: 'Dresses',
-    price: 69.99,
+    price: 69.69,
     originalPrice: null,
     badge: 'New',
     image: 'images/product_dress.png',
